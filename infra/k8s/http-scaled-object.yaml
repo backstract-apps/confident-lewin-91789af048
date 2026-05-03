@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: confident-lewin-91789af048-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-be6632-coll-41a00344583c4f1eb1abb508e0e5385c/ # e.g. /infallible-naveen-... confident-lewin-91789af048/
+  scaleTargetRef:
+    name: confident-lewin-91789af048-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: confident-lewin-91789af048-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: confident-lewin-91789af048-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: confident-lewin-91789af048
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
